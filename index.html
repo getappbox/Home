@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AppBox &mdash; Share iOS builds with an install link</title>
     <meta name="description" content="Free Mac app that turns an .ipa into an install link. Share development, ad hoc and enterprise iOS builds from your own Dropbox, without TestFlight.">
     <link rel="icon" href="/images/AppBoxIcon.png" type="image/png">
@@ -23,7 +23,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AppBox", "description": "Free Mac app that turns an .ipa into an install link. Share development, ad hoc and enterprise iOS builds from your own Dropbox, without TestFlight.", "url": "https://getappbox.com/", "image": "https://getappbox.com/images/preview.png", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS 15 or later", "downloadUrl": "https://getappbox.com/download/", "softwareHelp": "https://docs.getappbox.com/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which builds can testers install?", "acceptedAnswer": {"@type": "Answer", "text": "Development, ad hoc and in-house (enterprise) builds. A build signed for the App Store only installs from the App Store or TestFlight."}}, {"@type": "Question", "name": "Are there any limits?", "acceptedAnswer": {"@type": "Answer", "text": "AppBox adds none. Apple lets you register 100 devices of each kind a year for development and ad hoc builds. Dropbox pauses the links of a free account for a day after 20 GB of downloads, and paid accounts get 1 TB or more."}}, {"@type": "Question", "name": "How long does a link work?", "acceptedAnswer": {"@type": "Answer", "text": "Until you delete the build or its provisioning profile expires, which is usually a year after it was made."}}, {"@type": "Question", "name": "Who can see my build?", "acceptedAnswer": {"@type": "Answer", "text": "Everyone who has the link. The build itself goes straight from your Mac to your own Dropbox, and from there to your testers."}}, {"@type": "Question", "name": "Do testers need TestFlight or an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. They open the link in Safari on their iPhone or iPad and tap Install. For development and ad hoc builds, the device has to be registered in your Apple Developer account first."}}, {"@type": "Question", "name": "Why does an installation fail?", "acceptedAnswer": {"@type": "Answer", "text": "Most often because the device is not in the build's provisioning profile, or because the profile has expired. The install page explains both, and can check a device ID for you."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which builds can testers install?", "acceptedAnswer": {"@type": "Answer", "text": "Development, ad hoc and in-house (enterprise) builds. A build signed for the App Store only installs from the App Store or TestFlight."}}, {"@type": "Question", "name": "Are there any limits?", "acceptedAnswer": {"@type": "Answer", "text": "AppBox adds none. Apple lets you register 100 devices of each kind a year for development and ad hoc builds. Dropbox allows 20 GB of downloads a day on a free account, and 1 TB or more on a paid one. After that, it pauses your links, usually for a day."}}, {"@type": "Question", "name": "How long does a link work?", "acceptedAnswer": {"@type": "Answer", "text": "Until you delete the build or its provisioning profile expires, which is usually a year after it was made."}}, {"@type": "Question", "name": "Who can see my build?", "acceptedAnswer": {"@type": "Answer", "text": "Everyone who has the link. The build itself goes straight from your Mac to your own Dropbox, and from there to your testers."}}, {"@type": "Question", "name": "Do testers need TestFlight or an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. They open the link in Safari on their iPhone or iPad and tap Install. For development and ad hoc builds, the device has to be registered in your Apple Developer account first."}}, {"@type": "Question", "name": "Why does an installation fail?", "acceptedAnswer": {"@type": "Answer", "text": "Most often because the device is not in the build's provisioning profile, or because the profile has expired. The install page explains both, and can check a device ID for you."}}]}</script>
 
     <style>
         :root {
@@ -51,7 +51,7 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 40px; /* the bar at the top covers this much of a section's heading */
+            scroll-padding-top: 72px; /* the bar at the top, so that nothing with the focus is behind it */
             -webkit-text-size-adjust: 100%;
         }
 
@@ -193,8 +193,12 @@
             padding: 8px 0 14px;
         }
 
+        /* As tall as the screen allows: on a phone held sideways, not all links fit. */
         .mobile-nav.open {
             display: block;
+            max-height: calc(100vh - 61px);
+            max-height: calc(100dvh - 61px);
+            overflow-y: auto;
         }
 
         .mobile-nav a {
@@ -569,6 +573,14 @@
             gap: 16px;
         }
 
+        /* Four boxes, two by two rather than three and one. */
+        @media (min-width: 700px) and (max-width: 1007px) {
+            .new-grid,
+            .steps {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
         .step {
             background: var(--surface);
             border: 1px solid var(--border-soft);
@@ -804,12 +816,18 @@
             background: var(--accent-soft);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            scroll-margin-top: 40px;
+            scroll-margin-top: 8px;
+        }
+
+        /* Sections begin with empty space, which may go under the bar. */
+        section[id] {
+            scroll-margin-top: -32px;
         }
 
         .card p a,
         .faq-item a,
         .table-note a,
+        .testers a,
         .tester-hint a {
             color: #58a9ff;
             text-decoration: underline;
@@ -1224,7 +1242,7 @@
                             </svg>
                         </div>
                         <h3>Builds of any size</h3>
-                        <p>Large builds upload in chunks and restart automatically after a network drop. Your Dropbox space is the only limit.</p>
+                        <p>Large builds upload in parts and continue where they stopped after a network drop. Your Dropbox space is the only limit.</p>
                     </div>
                     <div class="card reveal">
                         <div class="icon">
@@ -1353,7 +1371,7 @@
                     <div class="step reveal">
                         <span class="n">4</span>
                         <h3>Install on device</h3>
-                        <p>Testers open the link in Safari on their iPhone or iPad and tap install. That&rsquo;s it.</p>
+                        <p>Testers open the link in Safari on their iPhone or iPad and tap Install. Before the first start, iOS may ask them to turn on Developer Mode or to trust the developer.</p>
                     </div>
                 </div>
             </div>
@@ -1408,7 +1426,7 @@
                 <div class="cli-head reveal">
                     <span class="eyebrow">Command line</span>
                     <h2>Ship builds from your terminal or CI</h2>
-                    <p class="cli-lede">AppBox 4 ships <code>appboxcli</code>, a full command-line tool that shares the same Dropbox session as the app. Install it from Preferences &rsaquo; General in one click.</p>
+                    <p class="cli-lede">AppBox 4 ships <code>appboxcli</code>, a full command-line tool that shares the same Dropbox session as the app. Install it from Preferences &rsaquo; General in one click. On a build server, it needs a Mac that keeps its Dropbox login, such as a self-hosted runner.</p>
                 </div>
 
                 <div class="cli-shot reveal">
@@ -1439,7 +1457,7 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="m5 12 5 5L20 7" />
                                 </svg>
-                                <span><code>login</code> and <code>logout</code> authenticate Dropbox without leaving the terminal</span>
+                                <span><code>login</code> links your Dropbox in the browser, <code>logout</code> unlinks it</span>
                             </li>
                     </ul>
                     <div class="cli-actions">
@@ -1488,7 +1506,7 @@
                     </div>
                     <div class="faq-item">
                         <h3>Are there any limits?</h3>
-                        <p>AppBox adds none. Apple lets you register 100 devices of each kind a year for development and ad hoc builds. Dropbox <a href="https://help.dropbox.com/share/banned-links" target="_blank" rel="noopener">pauses the links of a free account</a> for a day after 20 GB of downloads, and paid accounts get 1 TB or more.</p>
+                        <p>AppBox adds none. Apple lets you register 100 devices of each kind a year for development and ad hoc builds. Dropbox allows 20 GB of downloads a day on a free account, and 1 TB or more on a paid one. After that, it <a href="https://help.dropbox.com/share/banned-links" target="_blank" rel="noopener">pauses your links</a>, usually for a day.</p>
                     </div>
                     <div class="faq-item">
                         <h3>How long does a link work?</h3>
@@ -1509,7 +1527,7 @@
                 </div>
                 <div class="testers reveal" id="testers">
                     <h3>Somebody sent you an install link?</h3>
-                    <p>Open it in Safari on your iPhone or iPad and tap Install. AppBox only delivers the app: we don&rsquo;t make it, sell it or know who sent it to you. If something doesn&rsquo;t work, please ask the person or company you got the link from.</p>
+                    <p>Open it in Safari on your iPhone or iPad and tap Install. If the app doesn&rsquo;t install or open, <a href="https://docs.getappbox.com/FAQ/#problems-with-installing">these tips</a> solve most problems. AppBox only delivers the app: we don&rsquo;t make it, sell it or know who sent it to you. If something doesn&rsquo;t work, please ask the person or company you got the link from.</p>
                 </div>
             </div>
         </section>
@@ -1640,7 +1658,7 @@
                 <div>
                     <h4>Legal</h4>
                     <a href="/privacy-policy/">Privacy policy</a>
-                    <a href="/terms/">Terms</a>
+                    <a href="/terms/">Terms &amp; Conditions</a>
                     <a href="https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation/blob/master/LICENSE.md" target="_blank" rel="noopener">License</a>
                 </div>
             </div>
@@ -1683,6 +1701,12 @@
                 return ok;
             }
 
+            // Screen readers don't notice that the picture on the button changes.
+            var status = document.createElement('div');
+            status.setAttribute('role', 'status');
+            status.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
+            document.body.appendChild(status);
+
             document.querySelectorAll('.copy').forEach(function (btn) {
                 var original = btn.innerHTML;
                 var timer;
@@ -1692,10 +1716,12 @@
                     var text = target.textContent.trim();
                     var done = function () {
                         btn.classList.add('done');
+                        status.textContent = 'Copied';
                         btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
                         clearTimeout(timer);
                         timer = setTimeout(function () {
                             btn.classList.remove('done');
+                            status.textContent = '';
                             btn.innerHTML = original;
                         }, 1800);
                     };

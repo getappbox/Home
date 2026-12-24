@@ -84,6 +84,19 @@ if ! codesign --verify --deep --strict -R "=anchor apple generic and certificate
     exit 1
 fi
 
+# AppBox 4 needs a newer macOS than AppBox 3 did. A version this Mac can't open must not
+# take the place of one that works.
+NEEDED_MACOS=$(/usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "$STAGING/$APP_NAME/Contents/Info.plist" 2> /dev/null)
+THIS_MACOS=$(sw_vers -productVersion)
+is_older() { # version, version
+    awk -v a="$1" -v b="$2" 'BEGIN { split(a, x, "."); split(b, y, "."); for (i = 1; i <= 3; i++) if (x[i] + 0 != y[i] + 0) exit !(x[i] + 0 < y[i] + 0); exit 1 }'
+}
+if [ -n "$NEEDED_MACOS" ] && [ -n "$THIS_MACOS" ] && is_older "$THIS_MACOS" "$NEEDED_MACOS"; then
+    echo "Error: AppBox${VERSION:+ $VERSION} needs macOS $NEEDED_MACOS or later, and this Mac has $THIS_MACOS. Nothing was changed."
+    echo "Older versions are at https://github.com/$GITHUB_REPO/releases"
+    exit 1
+fi
+
 # The previous version stays until the new one is in place, so nothing that goes
 # wrong here can leave the machine without AppBox.
 echo "Installing AppBox${VERSION:+ $VERSION}..."

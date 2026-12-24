@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Terms and Conditions &mdash; AppBox</title>
     <meta name="description" content="The rules for using AppBox, in short: what it is for, who is responsible for the builds, and what to do if you received a link.">
     <link rel="icon" href="/images/AppBoxIcon.png" type="image/png">
@@ -35,6 +35,10 @@
 
         html {
             -webkit-text-size-adjust: 100%;
+        }
+
+        html {
+            scroll-padding-top: 72px; /* the bar at the top, so that nothing with the focus is behind it */
         }
 
         body {
@@ -156,13 +160,13 @@
             margin-bottom: 40px;
         }
 
-        .callout h2 {
+        .doc .callout h2 {
             margin: 0;
             font-size: 1.05rem;
             font-weight: 620;
         }
 
-        .callout p {
+        .doc .callout p {
             margin: 8px 0 0;
             color: var(--muted);
             font-size: .96rem;
@@ -203,10 +207,12 @@
         .doc a {
             color: #58a9ff;
             overflow-wrap: anywhere;
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         .doc a:hover {
-            text-decoration: underline;
+            text-decoration-thickness: 2px;
         }
 
         /* Footer */
@@ -318,7 +324,7 @@
             <p>Only share apps that you made or are allowed to distribute. Follow the law, and Apple&rsquo;s rules for development, ad hoc and in-house (enterprise) builds. Don&rsquo;t use AppBox for malware, pirated apps, fraud or spying on people.</p>
 
             <h2>4. Your builds and links</h2>
-            <p>You are responsible for the builds you share and for who gets their links. Anyone who has a link can install the build. The files are in your Dropbox, where you can delete them at any time. We may switch off links that break these terms.</p>
+            <p>You are responsible for the builds you share and for who gets their links. Anyone who has a link can install the build. The files are in your Dropbox, where you can delete them at any time.</p>
 
             <h2>5. If you received a link</h2>
             <p>We don&rsquo;t make, check or sell the apps that others share with AppBox. Only install apps from people you trust. If you have a question about an app, or paid for one, please contact whoever gave you the link.</p>
@@ -342,7 +348,7 @@
             <p>We may change these terms. The date at the top shows when they last changed. If you go on using AppBox after that, you accept the new terms.</p>
 
             <h2>12. Contact</h2>
-            <p>Do you have a question about these terms, or did you find a link that breaks them? Write to <a href="mailto:apps@developerinsider.co">apps@developerinsider.co</a>.</p>
+            <p>Do you have a question about these terms? Write to <a href="mailto:apps@developerinsider.co">apps@developerinsider.co</a>.</p>
         </article>
     </main>
 
