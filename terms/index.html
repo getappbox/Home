@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Terms and Conditions &mdash; AppBox</title>
+    <meta name="description" content="The rules for using AppBox, in short: what it is for, who is responsible for the builds, and what to do if you received a link.">
+    <link rel="icon" href="/images/AppBoxIcon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/images/AppBoxIcon.png">
+    <link rel="canonical" href="https://getappbox.com/terms/">
+    <meta name="theme-color" content="#0a0a0c">
+
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --surface: #131418;
+            --surface-2: #191b20;
+            --border: #26282f;
+            --border-soft: #1e2026;
+            --text: #f2f3f5;
+            --muted: #9b9da6;
+            --accent: #0a84ff;
+            --accent-soft: rgba(10, 132, 255, .12);
+            --radius: 14px;
+            --maxw: 1080px;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 17px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(10, 10, 12, .72);
+            backdrop-filter: saturate(180%) blur(16px);
+            -webkit-backdrop-filter: saturate(180%) blur(16px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            height: 60px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 650;
+            font-size: 18px;
+            letter-spacing: -.01em;
+        }
+
+        .brand img {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--muted);
+            transition: color .15s ease, background .15s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: var(--surface-2);
+        }
+
+        /* Content */
+        .page-head {
+            padding: 64px 0 36px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        /* Line the heading up with the article column below it. */
+        .page-head .wrap {
+            max-width: 780px;
+        }
+
+        .page-head h1 {
+            margin: 0;
+            font-size: clamp(1.9rem, 5.5vw, 2.6rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -.02em;
+        }
+
+        .page-head p {
+            margin: 14px 0 0;
+            color: var(--muted);
+            max-width: 62ch;
+        }
+
+        .doc {
+            max-width: 780px;
+            padding: 44px 20px 88px;
+            margin: 0 auto;
+        }
+
+        .callout {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-left: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            margin-bottom: 40px;
+        }
+
+        .callout h2 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 620;
+        }
+
+        .callout p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: .96rem;
+        }
+
+        .doc h2 {
+            margin: 44px 0 0;
+            font-size: 1.35rem;
+            font-weight: 660;
+            letter-spacing: -.01em;
+        }
+
+        .doc h3 {
+            margin: 30px 0 0;
+            font-size: 1.05rem;
+            font-weight: 620;
+        }
+
+        .doc p {
+            margin: 14px 0 0;
+            color: var(--muted);
+        }
+
+        .doc ul {
+            margin: 14px 0 0;
+            padding-left: 22px;
+            color: var(--muted);
+        }
+
+        .doc li {
+            margin: 6px 0;
+        }
+
+        .doc li ul {
+            margin: 6px 0 0;
+        }
+
+        .doc a {
+            color: #58a9ff;
+            overflow-wrap: anywhere;
+        }
+
+        .doc a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-soft);
+            padding: 44px 0 40px;
+        }
+
+        .foot {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .foot-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+        }
+
+        .foot-links a {
+            font-size: .94rem;
+            color: var(--muted);
+        }
+
+        .foot-links a:hover {
+            color: var(--text);
+        }
+
+        .copyright {
+            margin: 28px 0 0;
+            font-size: .87rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 760px) {
+            body {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                gap: 0;
+            }
+
+            .nav-links a {
+                padding: 7px 9px;
+                font-size: 14px;
+            }
+
+            .page-head {
+                padding: 44px 0 28px;
+            }
+
+            .doc {
+                padding: 32px 20px 64px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            /* No room for all links, and the logo leads home as well. */
+            .nav-links li:first-child {
+                display: none;
+            }
+
+            .nav-links a {
+                padding: 7px 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <nav class="nav">
+                <a href="/" class="brand">
+                    <img src="/images/AppBoxIcon.png" alt="" width="28" height="28">
+                    AppBox
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="https://docs.getappbox.com" target="_blank" rel="noopener">Docs</a></li>
+                    <li><a href="https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://status.getappbox.com/status/web" target="_blank" rel="noopener">Status</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-head">
+            <div class="wrap">
+                <h1>Terms and Conditions</h1>
+                <p>The rules for using AppBox, in short.</p>
+                <p>Effective date: 24 December 2026</p>
+            </div>
+        </div>
+
+        <article class="doc">
+            <h2>1. What these terms cover</h2>
+            <p>These terms apply to the AppBox app for Mac, its command-line tool and plugins, and our websites, including the install pages (web.getappbox.com) and short links (appbox.me). By using them, you accept these terms. &ldquo;We&rdquo; means the makers of AppBox.</p>
+
+            <h2>2. What AppBox is for</h2>
+            <p>AppBox uploads iOS builds to your own Dropbox and creates links that install them on test devices. It is meant for sharing builds with people you know, such as testers, colleagues and clients. It is not meant for selling apps or offering them to the public.</p>
+
+            <h2>3. Acceptable use</h2>
+            <p>Only share apps that you made or are allowed to distribute. Follow the law, and Apple&rsquo;s rules for development, ad hoc and in-house (enterprise) builds. Don&rsquo;t use AppBox for malware, pirated apps, fraud or spying on people.</p>
+
+            <h2>4. Your builds and links</h2>
+            <p>You are responsible for the builds you share and for who gets their links. Anyone who has a link can install the build. The files are in your Dropbox, where you can delete them at any time. We may switch off links that break these terms.</p>
+
+            <h2>5. If you received a link</h2>
+            <p>We don&rsquo;t make, check or sell the apps that others share with AppBox. Only install apps from people you trust. If you have a question about an app, or paid for one, please contact whoever gave you the link.</p>
+
+            <h2>6. Third-party services</h2>
+            <p>AppBox needs a Dropbox account, and can send messages to Slack and Microsoft Teams. The terms of these services apply as well. AppBox is an independent product and is not affiliated with Apple or Dropbox.</p>
+
+            <h2>7. Advertising</h2>
+            <p>The install pages show ads from Google AdSense. Our <a href="/privacy-policy/">privacy policy</a> explains what that means for your data.</p>
+
+            <h2>8. License</h2>
+            <p>AppBox is free to use, also at work. You may copy and share it under the <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND 4.0 license</a>, but not publish changed versions of it.</p>
+
+            <h2>9. No warranty</h2>
+            <p>AppBox is provided &ldquo;as is&rdquo;, without any warranty. We can&rsquo;t promise that uploads, links, emails and installations always work, and we may change or stop AppBox at any time. Keep your own copies of your builds.</p>
+
+            <h2>10. Limitation of liability</h2>
+            <p>As far as the law allows, we are not liable for damage caused by using AppBox or by apps that others share with it. This includes lost data, lost income and interrupted work.</p>
+
+            <h2>11. Changes to these terms</h2>
+            <p>We may change these terms. The date at the top shows when they last changed. If you go on using AppBox after that, you accept the new terms.</p>
+
+            <h2>12. Contact</h2>
+            <p>Do you have a question about these terms, or did you find a link that breaks them? Write to <a href="mailto:apps@developerinsider.co">apps@developerinsider.co</a>.</p>
+        </article>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="foot">
+                <a href="/" class="brand">
+                    <img src="/images/AppBoxIcon.png" alt="" width="28" height="28">
+                    AppBox
+                </a>
+                <div class="foot-links">
+                    <a href="/">Home</a>
+                    <a href="/#download">Download</a>
+                    <a href="https://docs.getappbox.com/" target="_blank" rel="noopener">Documentation</a>
+                    <a href="https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation/blob/master/LICENSE.md" target="_blank" rel="noopener">License</a>
+                    <a href="/privacy-policy/">Privacy policy</a>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span id="year">2026</span> AppBox &middot; Open source, released under the CC BY-ND 4.0 licence.</p>
+        </div>
+    </footer>
+
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+
+</html>
