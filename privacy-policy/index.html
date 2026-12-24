@@ -266,6 +266,17 @@
                 padding: 32px 20px 64px;
             }
         }
+
+        @media (max-width: 380px) {
+            /* No room for all links, and the logo leads home as well. */
+            .nav-links li:first-child {
+                display: none;
+            }
+
+            .nav-links a {
+                padding: 7px 6px;
+            }
+        }
     </style>
 </head>
 
@@ -292,13 +303,14 @@
             <div class="wrap">
                 <h1>Privacy Policy</h1>
                 <p>How AppBox handles your data, and which third-party services are involved.</p>
+                <p>Last updated: 24 December 2026</p>
             </div>
         </div>
 
         <article class="doc">
             <div class="callout">
                 <h2>Privacy first</h2>
-                <p>AppBox is designed with privacy as a core principle. We collect the minimum data necessary for functionality and never sell or share your personal information with third parties.</p>
+                <p>AppBox is designed with privacy as a core principle. We collect the minimum data necessary for functionality and never sell your personal information. The services AppBox relies on, and the ads on the installation page, are described below.</p>
             </div>
 
             <h2>Overview</h2>
@@ -328,23 +340,41 @@
             </ul>
 
             <h3>Mailgun</h3>
-            <p>Mailgun is used by AppBox to send emails. All Mailgun requests are processed client-side and no email data is collected by AppBox.</p>
+            <p>Mailgun is used by AppBox to send emails. When you email a build, the AppBox macOS application sends the email addresses, your message, the app's name and version and the install link to our server, which passes them on to Mailgun. Our server doesn't store them.</p>
             <ul>
                 <li><a href="https://www.mailgun.com/legal/privacy-policy/" target="_blank" rel="noopener">Mailgun Privacy Policy</a></li>
                 <li><a href="https://www.mailgun.com/legal/terms/" target="_blank" rel="noopener">Mailgun Terms of Service</a></li>
             </ul>
 
-            <h3>Google</h3>
-            <p>AppBox Web installation application uses Google Analytics and Google Adsense.</p>
+            <h3>Google AdSense</h3>
+            <p>The installation page (web.getappbox.com) shows ads from Google AdSense, which uses cookies:</p>
             <ul>
-                <li><a href="https://policies.google.com/" target="_blank" rel="noopener">Google Policies</a></li>
+                <li>Google and other advertising companies use cookies to choose ads based on your earlier visits to this website and to other websites.</li>
+                <li>Google's advertising cookies let Google and its partners show you ads based on your visits to our sites and to other sites on the Internet.</li>
+                <li>Other advertising companies that work with Google may also show ads here and use their own cookies. Google publishes a <a href="https://support.google.com/adsense/answer/9012903" target="_blank" rel="noopener">list of these companies</a> with links to their privacy policies.</li>
+            </ul>
+            <p>You can turn off personalized ads from Google in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google's Ads Settings</a>, and from many other companies at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a> or, in Europe, at <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">www.youronlinechoices.eu</a>. In the European Economic Area, the United Kingdom and Switzerland, cookies are only used for personalized ads if you agree.</p>
+
+            <h3>Google Analytics</h3>
+            <p>The installation page uses Google Analytics to count visits: which pages are opened, when an installation or a download starts, and when a link doesn't work. Google also learns the kind of device and browser and the approximate location. Google Analytics uses cookies for this, in the European Economic Area, the United Kingdom and Switzerland only if you agree.</p>
+            <p>As on every website with these Google services, your browser also sends Google the address of the page you are on and your IP address.</p>
+            <ul>
+                <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a></li>
+                <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google uses cookies in advertising</a></li>
+                <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+            </ul>
+
+            <h3>Cloudflare</h3>
+            <p>Our websites are delivered and protected by Cloudflare. For that, it processes technical data such as your IP address and browser, and it may set cookies that are strictly necessary. Cloudflare also counts visits for us, without cookies.</p>
+            <ul>
+                <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a></li>
             </ul>
 
             <h2>Changes to this Policy</h2>
             <p>We may change this Policy from time to time. If we make changes, we will notify you by revising the date at the top of the policy and, in some cases, we may provide you with additional notice (such as adding a statement to our homepage).</p>
 
             <h2>Contact Us</h2>
-            <p>If you have questions about privacy or any grievance relating to the processing of information provided by you, you may contact us at <a href="mailto:developerinsider.co@gmail.com">developerinsider.co@gmail.com</a>.</p>
+            <p>If you have questions about privacy or any grievance relating to the processing of information provided by you, you may contact us at <a href="mailto:apps@developerinsider.co">apps@developerinsider.co</a>.</p>
         </article>
     </main>
 
