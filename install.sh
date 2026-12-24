@@ -5,10 +5,20 @@ FILE_NAME="AppBox.app.zip"
 APPLICATION_DIR="/Applications"
 GITHUB_REPO="getappbox/AppBox-iOSAppsWirelessInstallation"
 LATEST_URL="https://github.com/$GITHUB_REPO/releases/latest/download/$FILE_NAME"
+TEAM_ID="3PQ7E4L589" # the Apple Developer team that signs AppBox
 
 WORK_DIR=$(mktemp -d) || { echo "Error: Unable to create a temporary directory."; exit 1; }
-cleanup() { rm -rf "$WORK_DIR"; }
-trap cleanup EXIT INT TERM
+PREVIOUS="$WORK_DIR/previous.app"
+cleanup() {
+    # Stopped halfway: put the previous version back
+    if [ -e "$PREVIOUS" ] && [ ! -e "$APPLICATION_DIR/$APP_NAME" ]; then
+        mv "$PREVIOUS" "$APPLICATION_DIR/$APP_NAME"
+    fi
+    rm -rf "$WORK_DIR"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 echo "Checking for latest version..."
 VERSION=$(curl -fsS "https://api.github.com/repos/$GITHUB_REPO/releases/latest" 2>/dev/null \
@@ -58,24 +68,32 @@ if ! curl -fL --progress-bar -o "$ARCHIVE" "$FILE_URL"; then
     fi
 fi
 
-# Check if the downloaded file is a valid tar.gz archive
-if [ ! -s "$ARCHIVE" ] || ! tar -tzf "$ARCHIVE" > /dev/null 2>&1; then
+# Unpack somewhere safe first
+STAGING="$WORK_DIR/staging"
+mkdir -p "$STAGING"
+if ! ditto -x -k "$ARCHIVE" "$STAGING" 2> /dev/null || [ ! -d "$STAGING/$APP_NAME" ]; then
     echo "Error: The downloaded file is not a valid AppBox archive."
     exit 1
 fi
 
-# Unpack somewhere safe first. The previous version is only removed once the new
-# one is on disk, so a bad download can never leave the machine with no AppBox.
-STAGING="$WORK_DIR/staging"
-mkdir -p "$STAGING"
-if ! ditto -x -k "$ARCHIVE" "$STAGING" || [ ! -d "$STAGING/$APP_NAME" ]; then
-    echo "Error: Installation failed."
+# macOS does not check apps that were fetched with curl when they are opened for the
+# first time. So make sure here that this one is complete, unchanged and signed by AppBox.
+if ! codesign --verify --deep --strict -R "=anchor apple generic and certificate leaf[subject.OU] = \"$TEAM_ID\"" "$STAGING/$APP_NAME" 2> /dev/null; then
+    echo "Error: The signature of the downloaded app is not valid, so it was not installed."
+    echo "Please report this at https://github.com/$GITHUB_REPO/issues"
     exit 1
 fi
 
+# The previous version stays until the new one is in place, so nothing that goes
+# wrong here can leave the machine without AppBox.
 echo "Installing AppBox${VERSION:+ $VERSION}..."
-rm -rf "$APPLICATION_DIR/$APP_NAME"
+if [ -e "$APPLICATION_DIR/$APP_NAME" ] && ! mv "$APPLICATION_DIR/$APP_NAME" "$PREVIOUS"; then
+    echo "Error: Unable to replace AppBox in $APPLICATION_DIR."
+    echo "Allow it for your terminal in System Settings > Privacy & Security > App Management, or move the old AppBox to the Trash. Then try again."
+    exit 1
+fi
 if ! mv "$STAGING/$APP_NAME" "$APPLICATION_DIR/$APP_NAME"; then
+    rm -rf "${APPLICATION_DIR:?}/$APP_NAME" # what there is of it; the previous version returns on exit
     echo "Error: Unable to move AppBox into $APPLICATION_DIR."
     exit 1
 fi

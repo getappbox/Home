@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>AppBox &mdash; iOS App Wireless Installation</title>
-    <meta name="description" content="AppBox is a macOS app for iOS developers to deploy Development, Ad-Hoc and In-house (Enterprise) builds straight to devices from your own Dropbox account. Free and open source.">
+    <title>AppBox &mdash; Share iOS builds with an install link</title>
+    <meta name="description" content="Free Mac app that turns an .ipa into an install link. Share development, ad hoc and enterprise iOS builds from your own Dropbox, without TestFlight.">
     <link rel="icon" href="/images/AppBoxIcon.png" type="image/png">
     <link rel="apple-touch-icon" href="/images/AppBoxIcon.png">
     <link rel="canonical" href="https://getappbox.com/">
@@ -13,11 +13,17 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AppBox">
-    <meta property="og:title" content="AppBox — iOS App Wireless Installation">
-    <meta property="og:description" content="Drop an .ipa, get a link. Deploy Development, Ad-Hoc and Enterprise builds to devices from your own Dropbox account.">
+    <meta property="og:title" content="AppBox — Share iOS builds with an install link">
+    <meta property="og:description" content="Drop an .ipa, get an install link. A free Mac app that puts your iOS builds on testers' devices, straight from your own Dropbox.">
     <meta property="og:url" content="https://getappbox.com/">
-    <meta property="og:image" content="https://getappbox.com/images/screenshots/AB.webp">
+    <meta property="og:image" content="https://getappbox.com/images/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AppBox on a Mac with a finished install link, next to the install page on an iPhone">
     <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AppBox", "description": "Free Mac app that turns an .ipa into an install link. Share development, ad hoc and enterprise iOS builds from your own Dropbox, without TestFlight.", "url": "https://getappbox.com/", "image": "https://getappbox.com/images/preview.png", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS 15 or later", "downloadUrl": "https://getappbox.com/download/", "softwareHelp": "https://docs.getappbox.com/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which builds can testers install?", "acceptedAnswer": {"@type": "Answer", "text": "Development, ad hoc and in-house (enterprise) builds. A build signed for the App Store only installs from the App Store or TestFlight."}}, {"@type": "Question", "name": "Are there any limits?", "acceptedAnswer": {"@type": "Answer", "text": "AppBox adds none. Apple lets you register 100 devices of each kind a year for development and ad hoc builds. Dropbox pauses the links of a free account for a day after 20 GB of downloads, and paid accounts get 1 TB or more."}}, {"@type": "Question", "name": "How long does a link work?", "acceptedAnswer": {"@type": "Answer", "text": "Until you delete the build or its provisioning profile expires, which is usually a year after it was made."}}, {"@type": "Question", "name": "Who can see my build?", "acceptedAnswer": {"@type": "Answer", "text": "Everyone who has the link. The build itself goes straight from your Mac to your own Dropbox, and from there to your testers."}}, {"@type": "Question", "name": "Do testers need TestFlight or an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. They open the link in Safari on their iPhone or iPad and tap Install. For development and ad hoc builds, the device has to be registered in your Apple Developer account first."}}, {"@type": "Question", "name": "Why does an installation fail?", "acceptedAnswer": {"@type": "Answer", "text": "Most often because the device is not in the build's provisioning profile, or because the profile has expired. The install page explains both, and can check a device ID for you."}}]}</script>
 
     <style>
         :root {
@@ -30,6 +36,7 @@
             --muted: #9b9da6;
             --accent: #0a84ff;
             --accent-soft: rgba(10, 132, 255, .12);
+            --accent-fill: #0a6cdb; /* behind white text, which --accent is too light for */
             --radius: 14px;
             --maxw: 1080px;
             --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -44,6 +51,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 40px; /* the bar at the top covers this much of a section's heading */
             -webkit-text-size-adjust: 100%;
         }
 
@@ -224,14 +232,14 @@
         }
 
         .btn-primary {
-            background: var(--accent);
-            border-color: var(--accent);
+            background: var(--accent-fill);
+            border-color: var(--accent-fill);
             color: #fff;
         }
 
         .btn-primary:hover {
-            background: #3d9bff;
-            border-color: #3d9bff;
+            background: #0c61c2;
+            border-color: #0c61c2;
         }
 
         .btn svg {
@@ -392,16 +400,49 @@
             height: 13px;
         }
 
-        /* ---------- Shots ---------- */
-        .hero-shot {
-            margin: 20px auto 0;
-            max-width: 940px;
-            padding: 0 20px;
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
         }
 
-        .hero-shot img {
-            width: 100%;
+        .hero-actions .btn {
+            padding: 13px 26px;
+            font-size: 16px;
+        }
+
+        .hero-note {
+            margin: 14px 0 0;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .tester-hint {
+            display: none;
+        }
+
+        /* ---------- Shots ---------- */
+        .hero-shot {
+            position: relative;
+            margin: 20px auto 0;
+            max-width: 980px;
+            padding: 0 20px 60px;
+        }
+
+        .hero-shot .hero-mac {
+            width: 88%;
             border-radius: 10px;
+        }
+
+        .hero-shot .hero-phone {
+            position: absolute;
+            right: 20px;
+            bottom: 0;
+            width: 24%;
+            border: clamp(3px, .8vw, 7px) solid #26272d;
+            border-radius: clamp(14px, 3.6vw, 36px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .65);
         }
 
         /* ---------- Sections ---------- */
@@ -542,7 +583,7 @@
             width: 30px;
             height: 30px;
             border-radius: 8px;
-            background: var(--accent);
+            background: var(--accent-fill);
             color: #fff;
             font-size: .9rem;
             font-weight: 650;
@@ -686,6 +727,93 @@
         .cli-actions {
             margin-top: 30px;
             text-align: center;
+        }
+
+        /* ---------- Comparison ---------- */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius);
+            background: var(--surface);
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            font-size: .95rem;
+        }
+
+        .table-wrap th,
+        .table-wrap td {
+            padding: 14px 18px;
+            text-align: left;
+            vertical-align: top;
+            color: var(--muted);
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .table-wrap thead th,
+        .table-wrap thead td {
+            border-top: 0;
+        }
+
+        .table-wrap th {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .table-wrap td:nth-child(2) {
+            color: var(--text);
+            background: var(--accent-soft);
+        }
+
+        .table-wrap thead th:first-of-type {
+            background: var(--accent-soft);
+        }
+
+        .table-note {
+            margin-top: 14px;
+            font-size: .87rem;
+            color: var(--muted);
+        }
+
+        /* ---------- Questions ---------- */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 30px 34px;
+        }
+
+        .faq-item h3,
+        .testers h3 {
+            font-size: 1.03rem;
+            font-weight: 620;
+        }
+
+        .faq-item p,
+        .testers p {
+            margin-top: 8px;
+            font-size: .95rem;
+            color: var(--muted);
+        }
+
+        .testers {
+            margin-top: 40px;
+            padding: 24px;
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            scroll-margin-top: 40px;
+        }
+
+        .card p a,
+        .faq-item a,
+        .table-note a,
+        .tester-hint a {
+            color: #58a9ff;
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         /* ---------- Download ---------- */
@@ -875,8 +1003,29 @@
             }
 
             .hero-shot {
-                margin-top: 14px;
-                padding: 0 16px;
+                margin-top: 64px;
+                padding: 0 16px 20px;
+            }
+
+            table {
+                min-width: 540px;
+            }
+
+            .table-wrap th,
+            .table-wrap td {
+                padding: 12px;
+            }
+
+            .hero-shot .hero-phone {
+                right: 16px;
+                width: 30%;
+            }
+
+            .tester-hint {
+                display: block;
+                margin: 22px 0 0;
+                font-size: 15px;
+                color: var(--muted);
             }
 
             .section-head {
@@ -955,6 +1104,7 @@
                     <li><a href="#features">Features</a></li>
                     <li><a href="#how">How it works</a></li>
                     <li><a href="#cli">CLI</a></li>
+                    <li><a href="#faq">FAQ</a></li>
                     <li><a href="https://docs.getappbox.com" target="_blank" rel="noopener">Docs</a></li>
                     <li><a href="https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation" target="_blank" rel="noopener">GitHub</a></li>
                     <li><a href="#download" class="nav-cta">Download</a></li>
@@ -969,6 +1119,7 @@
                 <a href="#features">Features</a>
                 <a href="#how">How it works</a>
                 <a href="#cli">Command line</a>
+                <a href="#faq">Questions</a>
                 <a href="#download">Download</a>
                 <a href="https://docs.getappbox.com" target="_blank" rel="noopener">Docs</a>
                 <a href="https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation" target="_blank" rel="noopener">GitHub</a>
@@ -985,23 +1136,18 @@
                     <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true">
                         <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" />
                     </svg>
-                    AppBox 4.0 &mdash; rebuilt in Swift &amp; SwiftUI
+                    AppBox 4 &mdash; rebuilt in Swift &amp; SwiftUI
                 </span>
 
                 <h1>Drop an .ipa. Get an install link.</h1>
-                <p class="sub">AppBox deploys your Development, Ad-Hoc and In-house (Enterprise) iOS builds straight to devices &mdash; hosted on your own Dropbox account. No install limits, no size limits, no links that expire.</p>
+                <p class="sub">AppBox puts your development, ad hoc and enterprise builds on testers&rsquo; iPhones and iPads, straight from your own Dropbox. No App Review, no accounts for testers, and no limits added by AppBox.</p>
 
                 <div class="install">
-                    <div class="cmd">
-                        <span class="prompt">$</span>
-                        <code id="cmd-curl">curl -s https://getappbox.com/install.sh | bash</code>
-                        <button class="copy" data-copy="#cmd-curl" aria-label="Copy install command">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="9" y="9" width="12" height="12" rx="2" />
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                            </svg>
-                        </button>
+                    <div class="hero-actions">
+                        <a href="/download/" class="btn btn-primary">Download for Mac</a>
+                        <a href="#how" class="btn">See how it works</a>
                     </div>
+                    <p class="hero-note">Free. Needs macOS 15 Sequoia or later.</p>
                     <div class="cmd-alt">
                         <span>or with Homebrew</span>
                         <span class="cmd-inline">
@@ -1014,12 +1160,14 @@
                             </button>
                         </span>
                     </div>
+                    <p class="tester-hint">Got an install link from somebody? <a href="#testers">Read this first</a></p>
                 </div>
 
             </div>
 
             <div class="hero-shot reveal">
-                <img src="/images/screenshots/AB.webp" width="1784" height="1088" alt="AppBox on macOS showing the drop area for an .ipa file" fetchpriority="high">
+                <img class="hero-mac" src="/images/screenshots/ABShareURL.webp" width="1784" height="1088" alt="AppBox on a Mac showing a finished install link" fetchpriority="high">
+                <img class="hero-phone" src="/images/screenshots/ABWeb1.webp" width="780" height="1688" alt="The install page on an iPhone with the latest build ready to install">
             </div>
         </section>
 
@@ -1029,7 +1177,7 @@
                 <div class="section-head reveal">
                     <span class="eyebrow">New in version 4</span>
                     <h2>A native rewrite, top to bottom</h2>
-                    <p>AppBox 4.0 is rebuilt from scratch in Swift and SwiftUI on a shared core that powers both the app and the new command-line tool.</p>
+                    <p>AppBox 4 is rebuilt from scratch in Swift and SwiftUI on a shared core that powers both the app and the new command-line tool.</p>
                 </div>
                 <div class="new-grid reveal">
                     <div class="new-item">
@@ -1066,8 +1214,8 @@
                                 <path d="M18.2 8.8a4.5 4.5 0 0 0-6.2 0L12 9l-.1-.2a4.5 4.5 0 1 0 0 6.4l.1-.2.1.2a4.5 4.5 0 1 0 6.1-6.4z" />
                             </svg>
                         </div>
-                        <h3>Unlimited installations</h3>
-                        <p>No device limits and no per-install caps. Share a link with as many testers as you like.</p>
+                        <h3>No install caps</h3>
+                        <p>AppBox doesn&rsquo;t limit testers or installs. Only the <a href="#faq">limits of Apple and Dropbox</a> apply.</p>
                     </div>
                     <div class="card reveal">
                         <div class="icon">
@@ -1075,8 +1223,8 @@
                                 <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3" />
                             </svg>
                         </div>
-                        <h3>No upload size limit</h3>
-                        <p>Chunked uploads handle builds of any size, and restart automatically after a network drop.</p>
+                        <h3>Builds of any size</h3>
+                        <p>Large builds upload in chunks and restart automatically after a network drop. Your Dropbox space is the only limit.</p>
                     </div>
                     <div class="card reveal">
                         <div class="icon">
@@ -1085,8 +1233,8 @@
                                 <path d="M12 7v5l3 2" />
                             </svg>
                         </div>
-                        <h3>Links never expire</h3>
-                        <p>Builds stay in your own Dropbox folder, so an install link keeps working until you delete it.</p>
+                        <h3>Links that last</h3>
+                        <p>Builds stay in your own Dropbox, so a link works until you delete the build or its provisioning profile expires.</p>
                     </div>
                     <div class="card reveal">
                         <div class="icon">
@@ -1106,7 +1254,7 @@
                             </svg>
                         </div>
                         <h3>Install older versions</h3>
-                        <p>Every upload is kept. Testers can go back to any previous build from the same install page.</p>
+                        <p>When you keep the same link, testers can go back to any earlier build from one install page.</p>
                     </div>
                     <div class="card reveal">
                         <div class="icon">
@@ -1125,7 +1273,7 @@
                             </svg>
                         </div>
                         <h3>Chat webhooks</h3>
-                        <p>Post new builds to Slack, Microsoft Teams and Google Chat the moment an upload finishes.</p>
+                        <p>Post new builds to Slack and Microsoft Teams the moment an upload finishes.</p>
                     </div>
                     <div class="card reveal">
                         <div class="icon">
@@ -1147,6 +1295,33 @@
                         </div>
                         <h3>CLI &amp; Fastlane</h3>
                         <p>Automate uploads from CI with <code>appboxcli</code> or the official Fastlane plugin.</p>
+                    </div>
+                    <div class="card reveal">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.7 21a2 2 0 0 1-3.4 0" />
+                            </svg>
+                        </div>
+                        <h3>Update alerts in your app</h3>
+                        <p>Add the <a href="https://github.com/getappbox/AppBox-iOS-SDK" target="_blank" rel="noopener">AppBox SDK</a> to your app, and it tells testers when a newer build is ready.</p>
+                    </div>
+                    <div class="card reveal">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="6" y="2" width="12" height="20" rx="3" /><path d="m9.5 12 2 2 3.5-4" />
+                            </svg>
+                        </div>
+                        <h3>&ldquo;Is my device included?&rdquo;</h3>
+                        <p>Testers can check their device ID on the install page, before an installation fails.</p>
+                    </div>
+                    <div class="card reveal">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12m0-12 4 4m-4-4-4 4" /><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+                            </svg>
+                        </div>
+                        <h3>Straight to your Dropbox</h3>
+                        <p>Your builds go from your Mac to your own Dropbox. They never pass through our servers.</p>
                     </div>
                 </div>
             </div>
@@ -1189,7 +1364,7 @@
             <div class="wrap">
                 <div class="section-head reveal">
                     <h2>A closer look</h2>
-                    <p>AppBox 4.0 running on macOS.</p>
+                    <p>AppBox 4 running on macOS.</p>
                 </div>
                 <div class="gallery">
                     <figure class="shot reveal">
@@ -1218,8 +1393,8 @@
                     </figure>
                     <figure class="shot shot-wide reveal">
                         <div class="shot-phones">
-                            <img src="/images/screenshots/ABWeb1.webp" width="350" height="757" alt="The AppBox install page on iPhone showing app overview and install options" loading="lazy">
-                            <img src="/images/screenshots/ABWeb2.webp" width="350" height="757" alt="The AppBox install page on iPhone showing previous versions" loading="lazy">
+                            <img src="/images/screenshots/ABWeb1.webp" width="780" height="1688" alt="The AppBox install page on iPhone showing app overview and install options" loading="lazy">
+                            <img src="/images/screenshots/ABWeb2.webp" width="780" height="1688" alt="The AppBox install page on iPhone showing previous versions" loading="lazy">
                         </div>
                         <figcaption class="cap"><b>The install page.</b> What your testers see: app details, the latest build, previous versions and a QR code.</figcaption>
                     </figure>
@@ -1233,7 +1408,7 @@
                 <div class="cli-head reveal">
                     <span class="eyebrow">Command line</span>
                     <h2>Ship builds from your terminal or CI</h2>
-                    <p class="cli-lede">AppBox 4.0 ships <code>appboxcli</code>, a full command-line tool that shares the same Dropbox session as the app. Install it from Preferences &rsaquo; General in one click.</p>
+                    <p class="cli-lede">AppBox 4 ships <code>appboxcli</code>, a full command-line tool that shares the same Dropbox session as the app. Install it from Preferences &rsaquo; General in one click.</p>
                 </div>
 
                 <div class="cli-shot reveal">
@@ -1274,6 +1449,71 @@
             </div>
         </section>
 
+        <!-- ============ COMPARISON ============ -->
+        <section id="compare">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <h2>AppBox, TestFlight or Diawi?</h2>
+                    <p>TestFlight is the better choice for large public tests. AppBox is for getting a build to people you know, right now.</p>
+                </div>
+                <div class="table-wrap reveal" role="region" aria-label="AppBox compared with TestFlight and Diawi" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr><td></td><th scope="col">AppBox</th><th scope="col">TestFlight</th><th scope="col">Diawi, free account</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Builds are stored</th><td>in your own Dropbox</td><td>with Apple</td><td>with Diawi</td></tr>
+                            <tr><th scope="row">App Review</th><td>never</td><td>first build for external testers</td><td>never</td></tr>
+                            <tr><th scope="row">Testers need</th><td>only the link</td><td>the TestFlight app</td><td>only the link</td></tr>
+                            <tr><th scope="row">A build works for</th><td>usually a year, until its profile expires</td><td>90 days</td><td>3 days</td></tr>
+                            <tr><th scope="row">Testers and installs</th><td>no cap from AppBox</td><td>100 internal and 10,000 external testers</td><td>10 installs, builds up to 50 MB</td></tr>
+                            <tr><th scope="row">Price</th><td>free</td><td>free</td><td>free, paid plans from &euro;2.99 a month</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">As of December 2026. With AppBox and Diawi, development and ad hoc builds only install on devices registered with Apple.</p>
+            </div>
+        </section>
+
+        <!-- ============ QUESTIONS ============ -->
+        <section id="faq">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <h2>Good to know</h2>
+                </div>
+                <div class="faq-grid reveal">
+                    <div class="faq-item">
+                        <h3>Which builds can testers install?</h3>
+                        <p>Development, ad hoc and in-house (enterprise) builds. A build signed for the App Store only installs from the App Store or TestFlight.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Are there any limits?</h3>
+                        <p>AppBox adds none. Apple lets you register 100 devices of each kind a year for development and ad hoc builds. Dropbox <a href="https://help.dropbox.com/share/banned-links" target="_blank" rel="noopener">pauses the links of a free account</a> for a day after 20 GB of downloads, and paid accounts get 1 TB or more.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How long does a link work?</h3>
+                        <p>Until you delete the build or its provisioning profile expires, which is usually a year after it was made.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Who can see my build?</h3>
+                        <p>Everyone who has the link. The build itself goes straight from your Mac to your own Dropbox, and from there to your testers.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Do testers need TestFlight or an account?</h3>
+                        <p>No. They open the link in Safari on their iPhone or iPad and tap Install. For development and ad hoc builds, the device has to be registered in your Apple Developer account first.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Why does an installation fail?</h3>
+                        <p>Most often because the device is not in the build's provisioning profile, or because the profile has expired. The install page explains both, and can check a device ID for you.</p>
+                    </div>
+                </div>
+                <div class="testers reveal" id="testers">
+                    <h3>Somebody sent you an install link?</h3>
+                    <p>Open it in Safari on your iPhone or iPad and tap Install. AppBox only delivers the app: we don&rsquo;t make it, sell it or know who sent it to you. If something doesn&rsquo;t work, please ask the person or company you got the link from.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- ============ DOWNLOAD ============ -->
         <section id="download">
             <div class="wrap">
@@ -1289,11 +1529,11 @@
                             </svg>
                             Install script
                         </h3>
-                        <p>Fetches the latest release and installs it into /Applications for you.</p>
+                        <p>Fetches the latest release, checks its signature and installs it into /Applications.</p>
                         <div class="spacer"></div>
                         <div class="cmd">
                             <span class="prompt">$</span>
-                            <code id="cmd-curl-2">curl -s https://getappbox.com/install.sh | bash</code>
+                            <code id="cmd-curl-2">curl -fsSL https://getappbox.com/install.sh | bash</code>
                             <button class="copy" data-copy="#cmd-curl-2" aria-label="Copy install command">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect x="9" y="9" width="12" height="12" rx="2" />
@@ -1336,8 +1576,8 @@
                         </h3>
                         <p>Grab the latest release straight from GitHub and install it by hand.</p>
                         <div class="spacer"></div>
-                        <a href="/download" class="btn btn-primary">Download AppBox.app.zip</a>
-                        <p class="dl-note">Unzip, then move AppBox.app into /Applications.</p>
+                        <a href="/download/" class="btn btn-primary">Download AppBox.dmg</a>
+                        <p class="dl-note">Open it, then move AppBox into /Applications.</p>
                     </div>
 
                     <div class="dl-card reveal">
@@ -1379,6 +1619,7 @@
                     <a href="#features">Features</a>
                     <a href="#how">How it works</a>
                     <a href="#cli">Command line</a>
+                    <a href="#compare">Comparison</a>
                     <a href="#download">Download</a>
                 </div>
                 <div>
@@ -1386,6 +1627,7 @@
                     <a href="https://docs.getappbox.com/GettingStarted/" target="_blank" rel="noopener">Getting started</a>
                     <a href="https://docs.getappbox.com/CommandLineInterface/" target="_blank" rel="noopener">CLI reference</a>
                     <a href="https://docs.getappbox.com/Fastlane/" target="_blank" rel="noopener">Fastlane</a>
+                    <a href="https://github.com/getappbox/AppBox-iOS-SDK" target="_blank" rel="noopener">iOS SDK</a>
                     <a href="https://docs.getappbox.com/FAQ/" target="_blank" rel="noopener">FAQ</a>
                 </div>
                 <div>
@@ -1397,7 +1639,7 @@
                 </div>
                 <div>
                     <h4>Legal</h4>
-                    <a href="/privacy-policy">Privacy policy</a>
+                    <a href="/privacy-policy/">Privacy policy</a>
                     <a href="https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation/blob/master/LICENSE.md" target="_blank" rel="noopener">License</a>
                 </div>
             </div>
